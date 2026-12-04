@@ -1,5 +1,8 @@
 # Matturo Burger
 
+- [x] Atribuir pontos manualmente por telemóvel na Fidelização, sem criar pedidos, com confirmação e histórico; 21 testes passaram, compilação OK e acesso anónimo bloqueado.
+- [ ] Verificar atribuição real no painel e leitura do saldo pela conta do cliente — sessão automática indisponível no Supabase externo; necessita verificação pelo administrador.
+
 - [x] Permitir agendamento de pedidos manuais por telefone com as mesmas regras de horário dos pedidos do cliente; 19 testes passaram e build OK. Gravação real com sessão de administrador não verificada: Supabase externo sem sessão automatizada disponível.
 - [x] Esclarecer o custo adicional Lovable para percursos: uso do conector e execução podem consumir créditos; a tarifa específica por cálculo não está confirmada, e a faixa gratuita do Google não garante custo zero na Lovable.
 - [x] Informar o custo de referência para percursos rodoviários: Google Routes Essentials, 10 000 cálculos gratuitos/mês e US$ 5 por 1 000 adicionais na primeira faixa; ligação e condições de faturação ainda não escolhidas.

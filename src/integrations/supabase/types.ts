@@ -2185,6 +2185,7 @@ export type Database = {
       }
       matturo_credit_manual_points: {
         Args: {
+          p_actor_id: string
           p_phone: string
           p_points: number
           p_reason: string

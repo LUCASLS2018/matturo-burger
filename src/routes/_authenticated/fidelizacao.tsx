@@ -4,6 +4,8 @@ import { Gift } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { adminLoyalty } from "@/lib/orders.functions";
 import { restaurantHead } from "@/lib/restaurant";
+import { Tabs, TabsList, TabsTrigger, TabsContent } from "@/components/ui/tabs";
+import { ManualPoints } from "@/components/restaurant/ManualPoints";
 
 const loyaltyQuery = queryOptions({ queryKey: ["matturo-admin-loyalty"], queryFn: () => adminLoyalty() });
 
@@ -21,6 +23,14 @@ function LoyaltyPage() {
     <div className="page-width py-12">
       <Link to="/painel" className="text-sm text-primary">← Painel</Link>
       <h1 className="section-title mt-3">Fidelização</h1>
+      <Tabs defaultValue="balances" className="mt-5">
+      <TabsList className="flex h-auto flex-wrap justify-start"><TabsTrigger value="balances">Saldos</TabsTrigger><TabsTrigger value="credit">Atribuir pontos</TabsTrigger><TabsTrigger value="history">Histórico de atribuições</TabsTrigger></TabsList>
+      <TabsContent value="credit"><ManualPoints /></TabsContent>
+      <TabsContent value="history"><ul className="mt-6 space-y-3">
+        {data.flatMap((c) => c.manualCredits.map((m) => ({ ...m, phone: c.phone }))).sort((a, b) => b.at.localeCompare(a.at)).map((m, index) => <li key={`${m.at}-${index}`} className="rounded-lg border border-border bg-card p-4"><div className="flex flex-wrap justify-between gap-2"><p className="font-semibold">{m.phone}</p><p className="font-semibold text-primary">+{m.points} pts</p></div><p className="mt-1 break-words text-sm">{m.reason}</p><p className="mt-2 text-xs text-muted-foreground">{new Date(m.at).toLocaleString("pt-PT")}</p></li>)}
+        {!data.some((c) => c.manualCredits.length) && <li className="text-sm text-muted-foreground">Ainda não há atribuições manuais.</li>}
+      </ul></TabsContent>
+      <TabsContent value="balances">
       <p className="mt-3 text-sm text-muted-foreground">Cada 1 € gasto em produtos (pedidos concluídos, sem portes) = 1 ponto. Aos 100 pontos o cliente resgata um Hamburguinho grátis e os 100 pontos são debitados.</p>
       <div className="mt-6 grid gap-3 sm:grid-cols-3">
         <div className="rounded-lg border border-border bg-card p-4"><p className="text-xs text-muted-foreground">Telemóveis de clientes</p><p className="text-2xl font-bold">{data.length}</p></div>
@@ -44,6 +54,7 @@ function LoyaltyPage() {
         ))}
         {!data.length && <li className="text-sm text-muted-foreground">Ainda não há pedidos de clientes.</li>}
       </ul>
+      </TabsContent></Tabs>
     </div>
   );
 }
