@@ -292,7 +292,10 @@ export type Database = {
           created_at: string
           id: string
           kind: string
-          order_id: string
+          manual_actor_id: string | null
+          manual_reason: string | null
+          manual_request_id: string | null
+          order_id: string | null
           points: number
           updated_at: string
           wallet_id: string
@@ -302,7 +305,10 @@ export type Database = {
           created_at?: string
           id?: string
           kind: string
-          order_id: string
+          manual_actor_id?: string | null
+          manual_reason?: string | null
+          manual_request_id?: string | null
+          order_id?: string | null
           points: number
           updated_at?: string
           wallet_id: string
@@ -311,7 +317,10 @@ export type Database = {
           created_at?: string
           id?: string
           kind?: string
-          order_id?: string
+          manual_actor_id?: string | null
+          manual_reason?: string | null
+          manual_request_id?: string | null
+          order_id?: string | null
           points?: number
           updated_at?: string
           wallet_id?: string
@@ -2173,6 +2182,15 @@ export type Database = {
           p_order_id: string
         }
         Returns: string
+      }
+      matturo_credit_manual_points: {
+        Args: {
+          p_phone: string
+          p_points: number
+          p_reason: string
+          p_request_id: string
+        }
+        Returns: number
       }
       matturo_delete_closed_order: {
         Args: { p_order_id: string }
