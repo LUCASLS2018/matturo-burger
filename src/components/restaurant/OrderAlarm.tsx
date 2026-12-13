@@ -3,7 +3,7 @@ import { Link } from "@tanstack/react-router";
 import { BellRing } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
 
-/** Toca sem parar em qualquer página do painel enquanto houver pedidos «Por aceitar» e o som estiver ligado. */
+/** Toca sem parar (incluindo agendados a partir de 20 min antes da hora) em qualquer página do painel enquanto houver pedidos «Por aceitar» e o som estiver ligado. */
 export function OrderAlarm() {
   const [pending, setPending] = useState(0);
   const ctx = useRef<AudioContext | null>(null);
@@ -11,8 +11,12 @@ export function OrderAlarm() {
   useEffect(() => {
     let alive = true;
     const check = async () => {
-      const r = await supabase.from("matturo_orders").select("id", { count: "exact", head: true }).eq("status", "novo").is("scheduled_for", null);
-      if (alive) setPending(r.error ? 0 : r.count ?? 0);
+      const soon = new Date(Date.now() + 20 * 60 * 1000).toISOString();
+      const [r, s] = await Promise.all([
+        supabase.from("matturo_orders").select("id", { count: "exact", head: true }).eq("status", "novo").is("scheduled_for", null),
+        supabase.from("matturo_orders").select("id", { count: "exact", head: true }).eq("status", "novo").not("scheduled_for", "is", null).lte("scheduled_for", soon),
+      ]);
+      if (alive) setPending((r.error ? 0 : r.count ?? 0) + (s.error ? 0 : s.count ?? 0));
     };
     void check();
     const timer = window.setInterval(check, 8000);
